@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Patient Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/patients-page" class="active">👨 Patients</a></li>
+        <li><a href="/doctors-page">🩺 Doctors</a></li>
+        <li><a href="/appointments-page">📅 Appointments</a></li>
+        <li><a href="/billing-page">💳 Billing</a></li>
+        <li><a href="/reports">📊 Reports</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+
+        <button type="submit" class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- Main Content -->
+<div class="content">
+
+    <h1>👨 Patient Management</h1>
+
+    <!-- Search & Add -->
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+        <div>
+
+            <input
+                    type="text"
+                    id="searchKeyword"
+                    placeholder="🔍 Search Patient"
+                    style="width:300px;">
+
+            <button onclick="searchPatient()">
+
+                Search
+
+            </button>
+
+            <button onclick="loadPatients()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <button onclick="showForm()">
+
+            ➕ Add Patient
+
+        </button>
+
+    </div>
+
+    <!-- Patient Form -->
+
+    <div id="patientForm" class="login-box" style="display:none;">
+
+        <h2 id="patientFormTitle">
+
+            ➕ Add Patient
+
+        </h2>
+
+        <input
+                type="text"
+                id="firstName"
+                placeholder="First Name">
+
+        <input
+                type="text"
+                id="lastName"
+                placeholder="Last Name">
+
+        <input
+                type="number"
+                id="age"
+                placeholder="Age">
+
+        <input
+                type="text"
+                id="gender"
+                placeholder="Gender">
+
+        <input
+                type="text"
+                id="phone"
+                placeholder="Phone">
+
+        <input
+                type="email"
+                id="email"
+                placeholder="Email">
+
+        <input
+                type="text"
+                id="address"
+                placeholder="Address">
+
+        <input
+                type="text"
+                id="bloodGroup"
+                placeholder="Blood Group">
+
+        <input
+                type="text"
+                id="disease"
+                placeholder="Disease">
+
+        <br><br>
+
+        <button id="patientSaveBtn" onclick="savePatient()">
+
+            Save Patient
+
+        </button>
+
+        <button
+                type="button"
+                onclick="cancelPatientEdit()"
+                style="background:#6B7280;margin-left:10px;">
+
+            Cancel
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- Patient Table -->
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Disease</th>
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="patientTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script th:src="@{/js/patient.js}"></script>
+
+</body>
+
+</html>

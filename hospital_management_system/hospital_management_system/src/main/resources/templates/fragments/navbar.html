@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="navbar">
+
+    <div class="top-navbar">
+
+        <!-- Left Side -->
+        <div class="left">
+
+            <h2>🏥 Hospital Management System</h2>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="right">
+
+            <input
+                    type="text"
+                    placeholder="🔍 Search...">
+
+            <span class="notification">🔔</span>
+
+            <!-- Clickable Profile -->
+            <a th:href="@{/profile}" class="user">
+                👤 Admin
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</html>

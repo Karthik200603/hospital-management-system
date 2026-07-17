@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Edit Profile</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a th:href="@{/dashboard}">🏠 Dashboard</a></li>
+
+        <li><a th:href="@{/patients-page}">👨 Patients</a></li>
+
+        <li><a th:href="@{/doctors-page}">🩺 Doctors</a></li>
+
+        <li><a th:href="@{/appointments-page}">📅 Appointments</a></li>
+
+        <li><a th:href="@{/billing-page}">💳 Billing</a></li>
+
+        <li><a th:href="@{/reports}">📊 Reports</a></li>
+
+        <li><a th:href="@{/profile}" class="active">👤 Profile</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-btn">Logout</button>
+    </form>
+
+</div>
+
+<div class="content">
+
+    <h1>✏ Edit Profile</h1>
+
+    <div class="profile-card">
+
+        <form th:action="@{/profile/update}" method="post">
+
+            <label>Full Name</label>
+
+            <input
+                    type="text"
+                    name="fullName"
+                    th:value="${user.fullName}"
+                    required>
+
+            <label>Email</label>
+
+            <input
+                    type="email"
+                    name="email"
+                    th:value="${user.email}"
+                    required>
+
+            <label>Phone</label>
+
+            <input
+                    type="text"
+                    name="phone"
+                    th:value="${user.phone}"
+                    required>
+
+            <label>Address</label>
+
+            <input
+                    type="text"
+                    name="address"
+                    th:value="${user.address}"
+                    required>
+
+            <br><br>
+
+            <button type="submit" class="save-btn">
+                💾 Save Changes
+            </button>
+
+            <a th:href="@{/profile}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

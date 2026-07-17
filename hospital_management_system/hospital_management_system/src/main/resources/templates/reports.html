@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Reports</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a th:href="@{/dashboard}">Dashboard</a></li>
+
+        <li><a th:href="@{/patients-page}">Patients</a></li>
+
+        <li><a th:href="@{/doctors-page}">Doctors</a></li>
+
+        <li><a th:href="@{/appointments-page}">Appointments</a></li>
+
+        <li><a th:href="@{/billing-page}">Billing</a></li>
+
+        <li><a th:href="@{/reports}" class="active">Reports</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+
+        <button class="logout-btn">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+<div class="content">
+
+    <h1>📊 Reports Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👨 Patients</h3>
+            <h1 th:text="${totalPatients}">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>🩺 Doctors</h3>
+            <h1 th:text="${totalDoctors}">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>📅 Appointments</h3>
+            <h1 th:text="${totalAppointments}">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>🧾 Bills</h3>
+            <h1 th:text="${totalBills}">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>💰 Revenue</h3>
+            <h1>₹ <span th:text="${revenue}">0</span></h1>
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+
+    <div class="chart-container">
+
+        <h2>📈 Hospital Statistics</h2>
+
+        <canvas id="hospitalChart"></canvas>
+
+    </div>
+
+    <!-- PDF Download Button -->
+
+    <div style="text-align:center; margin-top:30px;">
+
+        <a th:href="@{/reports/pdf}" class="edit-btn">
+            📄 Download PDF Report
+        </a>
+
+    </div>
+    <a th:href="@{/reports/excel}" class="change-btn">
+    📊 Download Excel Report
+</a>
+    
+
+</div>
+
+<script th:inline="javascript">
+
+const totalPatients = /*[[${totalPatients}]]*/ 0;
+const totalDoctors = /*[[${totalDoctors}]]*/ 0;
+const totalAppointments = /*[[${totalAppointments}]]*/ 0;
+const totalBills = /*[[${totalBills}]]*/ 0;
+
+const ctx = document.getElementById("hospitalChart");
+
+new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Patients",
+            "Doctors",
+            "Appointments",
+            "Bills"
+
+        ],
+
+        datasets: [{
+
+            label: "Hospital Records",
+
+            data: [
+
+                totalPatients,
+                totalDoctors,
+                totalAppointments,
+                totalBills
+
+            ],
+
+            backgroundColor: [
+
+                "#2563EB",
+                "#10B981",
+                "#F59E0B",
+                "#EF4444"
+
+            ],
+
+            borderRadius: 8
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

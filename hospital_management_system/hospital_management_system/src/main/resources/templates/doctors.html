@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Doctor Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- Top Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/patients-page">👨 Patients</a></li>
+        <li><a href="/doctors-page">🩺 Doctors</a></li>
+        <li><a href="/appointments-page">📅 Appointments</a></li>
+        <li><a href="/billing-page">💳 Billing</a></li>
+        <li><a href="/reports">📊 Reports</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+
+    </ul>
+
+</div>
+
+<!-- Main Content -->
+<div class="content">
+
+    <h1>🩺 Doctor Management</h1>
+
+    <!-- Search Section -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;">
+
+        <div>
+
+            <input
+                    type="text"
+                    id="searchKeyword"
+                    placeholder="🔍 Search Doctor"
+                    style="width:300px;">
+
+            <button onclick="searchDoctor()">
+                Search
+            </button>
+
+            <button onclick="loadDoctors()">
+                Reset
+            </button>
+
+        </div>
+
+        <button onclick="showForm()">
+            ➕ Add Doctor
+        </button>
+
+    </div>
+
+    <!-- Doctor Form -->
+
+    <div id="doctorForm" class="login-box" style="display:none;">
+
+        <h2 id="formTitle" style="margin-bottom:20px;color:#0F3D6E;">
+            ➕ Add Doctor
+        </h2>
+
+        <input
+                type="text"
+                id="doctorName"
+                placeholder="Doctor Name">
+
+        <input
+                type="text"
+                id="specialization"
+                placeholder="Specialization">
+
+        <input
+                type="text"
+                id="phone"
+                placeholder="Phone">
+
+        <input
+                type="email"
+                id="email"
+                placeholder="Email">
+
+        <input
+                type="number"
+                id="experience"
+                placeholder="Experience (Years)">
+
+        <input
+                type="number"
+                id="consultationFee"
+                placeholder="Consultation Fee">
+
+        <br><br>
+
+        <button id="saveBtn" onclick="saveDoctor()">
+            Save Doctor
+        </button>
+
+        <button
+                type="button"
+                onclick="cancelEdit()"
+                style="background:#6B7280;margin-left:10px;">
+
+            Cancel
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- Doctor Table -->
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Experience</th>
+            <th>Fee</th>
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="doctorTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script th:src="@{/js/doctor.js}"></script>
+
+</body>
+
+</html>

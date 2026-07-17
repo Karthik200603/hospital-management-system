@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Appointment Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/patients-page">👨 Patients</a></li>
+        <li><a href="/doctors-page">🩺 Doctors</a></li>
+        <li><a href="/appointments-page" class="active">📅 Appointments</a></li>
+        <li><a href="/billing-page">💳 Billing</a></li>
+        <li><a href="/reports">📊 Reports</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+
+        <button type="submit" class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="content">
+
+<h1>📅 Appointment Management</h1>
+
+<!-- Search -->
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+<div>
+
+<input
+type="text"
+id="searchKeyword"
+placeholder="🔍 Search Patient"
+style="width:300px;">
+
+<button onclick="searchAppointment()">
+
+Search
+
+</button>
+
+<button onclick="loadAppointments()">
+
+Reset
+
+</button>
+
+</div>
+
+<button onclick="showForm()">
+
+➕ Schedule Appointment
+
+</button>
+
+</div>
+
+<!-- Appointment Form -->
+
+<div id="appointmentForm" class="login-box" style="display:none;">
+
+<h2 id="appointmentFormTitle">
+
+➕ Schedule Appointment
+
+</h2>
+
+<select id="patientSelect"></select>
+
+<select id="doctorSelect"></select>
+
+<input type="date" id="appointmentDate">
+
+<input type="time" id="appointmentTime">
+
+<select id="status">
+
+<option>Scheduled</option>
+<option>Completed</option>
+<option>Cancelled</option>
+
+</select>
+
+<br><br>
+
+<button id="appointmentSaveBtn" onclick="saveAppointment()">
+
+Save Appointment
+
+</button>
+
+<button
+type="button"
+onclick="cancelAppointmentEdit()"
+style="background:#6B7280;margin-left:10px;">
+
+Cancel
+
+</button>
+
+</div>
+
+<br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="appointmentTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script th:src="@{/js/appointment.js}"></script>
+
+</body>
+</html>

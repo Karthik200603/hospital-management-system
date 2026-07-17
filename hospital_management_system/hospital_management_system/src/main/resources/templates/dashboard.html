@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+<h2>🏥 HMS</h2>
+
+<ul>
+
+<li><a href="/dashboard">Dashboard</a></li>
+
+<li><a href="/patients-page">Patients</a></li>
+
+<li><a href="/doctors-page">Doctors</a></li>
+
+<li><a href="/appointments-page">Appointments</a></li>
+
+<li><a href="/billing-page">Billing</a></li>
+<li> <a th:href="@{/reports}"> 📊 Reports </a> </li>
+</ul>
+
+<br>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit" class="logout-btn">Logout</button>
+</form>
+
+</div>
+
+
+<div class="content">
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card patients-card">
+        <div class="icon">👨‍⚕️</div>
+        <h3>Total Patients</h3>
+        <h1 th:text="${patients}">0</h1>
+        <p>Registered Patients</p>
+    </div>
+
+    <div class="card doctors-card">
+        <div class="icon">🩺</div>
+        <h3>Total Doctors</h3>
+        <h1 th:text="${doctors}">0</h1>
+        <p>Available Doctors</p>
+    </div>
+
+    <div class="card appointments-card">
+        <div class="icon">📅</div>
+        <h3>Total Appointments</h3>
+        <h1 th:text="${appointments}">0</h1>
+        <p>Scheduled Appointments</p>
+    </div>
+
+    <div class="card bills-card">
+        <div class="icon">💰</div>
+        <h3>Total Bills</h3>
+        <h1 th:text="${bills}">0</h1>
+        <p>Generated Bills</p>
+    </div>
+
+    <div class="card revenue-card">
+        <div class="icon">💵</div>
+        <h3>Total Revenue</h3>
+        <h1>₹ <span th:text="${revenue}">0</span></h1>
+        <p>Hospital Earnings</p>
+    </div>
+
+</div>
+<div class="dashboard-table">
+
+    <h2>📊 Hospital Analytics</h2>
+
+    <div style="height:400px;">
+
+        <canvas id="hospitalChart"></canvas>
+
+    </div>
+
+</div>
+<br><br>
+
+<div class="dashboard-table">
+
+    <h2>📅 Recent Appointments</h2>
+
+
+</div>
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="appointment : ${recentAppointments}">
+
+            <td th:text="${appointment.appointmentId}"></td>
+
+            <td th:text="${appointment.patient.firstName + ' ' + appointment.patient.lastName}"></td>
+
+            <td th:text="${appointment.doctor.doctorName}"></td>
+
+            <td th:text="${appointment.appointmentDate}"></td>
+
+            <td th:text="${appointment.appointmentTime}"></td>
+
+            <td>
+
+                <span
+                    th:text="${appointment.status}"
+                    th:classappend="${
+                        appointment.status == 'Scheduled' ? 'scheduled' :
+                        appointment.status == 'Completed' ? 'completed' :
+                        'cancelled'
+                    }"
+                    class="status">
+                </span>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<</div>
+
+<!-- Pass data from Spring Boot to JavaScript -->
+<script th:inline="javascript">
+
+const patientCount = /*[[${patientCount}]]*/ 0;
+const doctorCount = /*[[${doctorCount}]]*/ 0;
+const appointmentCount = /*[[${appointmentCount}]]*/ 0;
+const billCount = /*[[${billCount}]]*/ 0;
+
+</script>
+
+<!-- Dashboard JavaScript -->
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+</html>

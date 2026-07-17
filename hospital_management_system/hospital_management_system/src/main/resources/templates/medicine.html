@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Medicine Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/patients-page">👨 Patients</a></li>
+        <li><a href="/doctors-page">🩺 Doctors</a></li>
+        <li><a href="/appointments-page">📅 Appointments</a></li>
+        <li><a href="/billing-page">💳 Billing</a></li>
+        <li><a href="/medicine-page">💊 Medicines</a></li>
+        <li><a href="/reports">📊 Reports</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+
+        <button class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="content">
+
+<h1>💊 Medicine Management</h1>
+
+<div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+
+<div>
+
+<input
+type="text"
+id="searchKeyword"
+placeholder="🔍 Search Medicine"
+style="width:300px;">
+
+<button onclick="searchMedicine()">
+
+Search
+
+</button>
+
+<button onclick="loadMedicines()">
+
+Reset
+
+</button>
+
+</div>
+
+<button onclick="showForm()">
+
+➕ Add Medicine
+
+</button>
+
+</div>
+
+<div id="medicineForm" class="login-box" style="display:none;">
+
+<h2 id="medicineFormTitle">
+
+➕ Add Medicine
+
+</h2>
+
+<input type="text" id="medicineName" placeholder="Medicine Name">
+
+<input type="text" id="category" placeholder="Category">
+
+<input type="text" id="manufacturer" placeholder="Manufacturer">
+
+<input type="number" id="price" placeholder="Price">
+
+<input type="number" id="stock" placeholder="Stock">
+
+<input type="date" id="expiryDate">
+
+<br><br>
+
+<button id="medicineSaveBtn" onclick="saveMedicine()">
+
+Save Medicine
+
+</button>
+
+<button
+type="button"
+onclick="cancelMedicineEdit()"
+style="background:#6B7280;margin-left:10px;">
+
+Cancel
+
+</button>
+
+</div>
+
+<br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>Manufacturer</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Expiry</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="medicineTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script th:src="@{/js/medicine.js}"></script>
+
+</body>
+
+</html>

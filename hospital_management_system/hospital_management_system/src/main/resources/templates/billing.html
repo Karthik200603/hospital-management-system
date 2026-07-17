@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Billing</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+<h2>🏥 HMS</h2>
+
+<ul>
+
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/patients-page">Patients</a></li>
+<li><a href="/doctors-page">Doctors</a></li>
+<li><a href="/appointments-page">Appointments</a></li>
+<li><a href="/billing-page">Billing</a></li>
+
+</ul>
+
+</div>
+
+<div class="content">
+
+<h1>Billing Management</h1>
+
+<button onclick="showForm()">Generate Bill</button>
+
+<br><br>
+
+<div id="billForm" style="display:none;">
+
+<select id="patientSelect"></select>
+
+<input type="number" id="amount" placeholder="Amount">
+
+<select id="paymentMethod">
+
+<option>Cash</option>
+<option>Card</option>
+<option>UPI</option>
+
+</select>
+
+<select id="paymentStatus">
+
+<option>Paid</option>
+<option>Pending</option>
+
+</select>
+
+<input type="date" id="billDate">
+
+<button onclick="saveBill()">Save Bill</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Patient</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Status</th>
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody id="billTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script th:src="@{/js/billing.js}"></script>
+
+</body>
+
+</html>

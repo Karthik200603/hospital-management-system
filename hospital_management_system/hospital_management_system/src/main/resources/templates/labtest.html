@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Laboratory Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="sidebar">
+
+    <h2>🏥 HMS</h2>
+
+    <ul>
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/patients-page">👨 Patients</a></li>
+        <li><a href="/doctors-page">🩺 Doctors</a></li>
+        <li><a href="/appointments-page">📅 Appointments</a></li>
+        <li><a href="/billing-page">💳 Billing</a></li>
+        <li><a href="/medicine-page">💊 Medicines</a></li>
+        <li><a href="/labtest-page">🧪 Laboratory</a></li>
+        <li><a href="/reports">📊 Reports</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+
+        <button class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="content">
+
+<h1>🧪 Laboratory Management</h1>
+
+<div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+
+<div>
+
+<input
+type="text"
+id="searchKeyword"
+placeholder="🔍 Search Patient"
+style="width:300px;">
+
+<button onclick="searchLabTest()">
+
+Search
+
+</button>
+
+<button onclick="loadLabTests()">
+
+Reset
+
+</button>
+
+</div>
+
+<button onclick="showForm()">
+
+➕ Add Lab Test
+
+</button>
+
+</div>
+
+<div id="labForm" class="login-box" style="display:none;">
+
+<h2 id="labFormTitle">
+
+➕ Add Lab Test
+
+</h2>
+
+<select id="patientSelect"></select>
+
+<input type="text" id="testName" placeholder="Test Name">
+
+<input type="date" id="testDate">
+
+<input type="text" id="result" placeholder="Result">
+
+<select id="status">
+
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+
+</select>
+
+<br><br>
+
+<button id="labSaveBtn" onclick="saveLabTest()">
+
+Save Lab Test
+
+</button>
+
+<button
+type="button"
+onclick="cancelLabEdit()"
+style="background:#6B7280;margin-left:10px;">
+
+Cancel
+
+</button>
+
+</div>
+
+<br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Patient</th>
+<th>Test</th>
+<th>Date</th>
+<th>Result</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="labTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script th:src="@{/js/labtest.js}"></script>
+
+</body>
+
+</html>

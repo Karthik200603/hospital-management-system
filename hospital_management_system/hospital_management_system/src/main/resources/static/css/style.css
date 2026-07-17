@@ -1,0 +1,625 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:240px;
+    height:100vh;
+    background:#0F3D6E;
+    color:#fff;
+    padding:25px 0;
+    box-shadow:4px 0 12px rgba(0,0,0,.1);
+    z-index:1000;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:8px 0;
+}
+
+.sidebar ul li a{
+    display:block;
+    padding:15px 25px;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#2563EB;
+    border-left:5px solid #fff;
+    padding-left:20px;
+}
+
+/* ================= Top Navbar ================= */
+
+.top-navbar{
+    position:fixed;
+    top:0;
+    left:240px;
+    right:0;
+    height:70px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 30px;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+    z-index:999;
+}
+
+.top-navbar h2{
+    color:#0F3D6E;
+}
+
+.top-navbar .right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.top-navbar input{
+    width:250px;
+    padding:10px 15px;
+    border-radius:25px;
+    border:1px solid #ddd;
+}
+
+.notification{
+    font-size:24px;
+    cursor:pointer;
+}
+
+.user{
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    color:#0F3D6E;
+
+    font-size:22px;
+
+    transition:0.3s;
+
+}
+
+.user:hover{
+
+    color:#2563EB;
+
+    transform:scale(1.05);
+
+}
+
+/* ================= Main Content ================= */
+
+.content{
+    margin-left:260px;
+    margin-top:90px;
+    padding:35px;
+}
+
+.content h1{
+    color:#0F3D6E;
+    font-size:38px;
+    margin-bottom:30px;
+}
+
+/* ================= Cards ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#555;
+    margin-bottom:15px;
+}
+
+.card h1{
+    font-size:45px;
+    color:#2563EB;
+}
+
+.card p{
+    color:#777;
+}
+
+/* ================= Gradient Cards ================= */
+
+.patients-card{
+    background:linear-gradient(135deg,#2563EB,#1D4ED8);
+}
+
+.doctors-card{
+    background:linear-gradient(135deg,#10B981,#059669);
+}
+
+.appointments-card{
+    background:linear-gradient(135deg,#F59E0B,#D97706);
+}
+
+.bills-card{
+    background:linear-gradient(135deg,#EF4444,#DC2626);
+}
+
+.patients-card h3,
+.doctors-card h3,
+.appointments-card h3,
+.bills-card h3,
+.patients-card h1,
+.doctors-card h1,
+.appointments-card h1,
+.bills-card h1,
+.patients-card p,
+.doctors-card p,
+.appointments-card p,
+.bills-card p{
+    color:white;
+}
+
+/* ================= Buttons ================= */
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#2563EB;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1D4ED8;
+}
+
+.logout-btn{
+    width:90%;
+    display:block;
+    margin:25px auto;
+    background:#DC3545;
+}
+
+.logout-btn:hover{
+    background:#C82333;
+}
+
+/* ================= Forms ================= */
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563EB;
+    outline:none;
+}
+
+/* ================= Tables ================= */
+
+table{
+    width:100%;
+    margin-top:30px;
+    background:white;
+    border-collapse:collapse;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+table th{
+    background:#0F3D6E;
+    color:white;
+    padding:18px;
+}
+
+table td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+table tr:hover{
+    background:#eef5ff;
+}
+
+/* ================= Login ================= */
+
+.login-box{
+    width:420px;
+    margin:120px auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0F3D6E;
+}
+
+.login-box button{
+    width:100%;
+}
+
+/* ================= Reports ================= */
+
+.chart-container{
+    background:white;
+    margin-top:40px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.chart-container h2{
+    margin-bottom:20px;
+    color:#0F3D6E;
+}
+
+canvas{
+    max-height:350px;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+
+.sidebar{
+    width:200px;
+}
+
+.top-navbar{
+    left:200px;
+}
+
+.content{
+    margin-left:210px;
+    padding:20px;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+.login-box{
+    width:90%;
+}
+
+}
+
+/* ================= PROFILE PAGE ================= */
+
+.profile-card{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-top:30px;
+    max-width:950px;
+}
+
+.profile-image{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#2563EB,#1D4ED8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:90px;
+    color:white;
+    box-shadow:0 8px 20px rgba(37,99,235,.3);
+}
+
+.profile-info{
+    flex:1;
+}
+
+.profile-info h2{
+    font-size:32px;
+    color:#0F3D6E;
+    margin-bottom:25px;
+}
+
+.profile-info p{
+    margin-top:18px;
+    margin-bottom:5px;
+    color:#666;
+    font-weight:600;
+}
+
+.profile-info span{
+    display:block;
+    font-size:18px;
+    color:#222;
+    margin-bottom:15px;
+}
+
+.profile-info hr{
+    margin:20px 0;
+    border:none;
+    border-top:1px solid #e5e7eb;
+}
+
+/* ================= Profile Buttons ================= */
+
+.edit-btn,
+.change-btn{
+    display:inline-block;
+    padding:12px 22px;
+    margin-top:20px;
+    margin-right:15px;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.edit-btn{
+    background:#2563EB;
+    color:#fff;
+}
+
+.edit-btn:hover{
+    background:#1D4ED8;
+    transform:translateY(-2px);
+}
+
+.change-btn{
+    background:#10B981;
+    color:#fff;
+}
+
+.change-btn:hover{
+    background:#059669;
+    transform:translateY(-2px);
+}
+
+/* ================= Edit Profile Form ================= */
+
+.profile-card form{
+    width:100%;
+}
+
+.profile-card label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#444;
+}
+
+.profile-card input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+.profile-card input:focus{
+    border-color:#2563EB;
+    outline:none;
+    box-shadow:0 0 5px rgba(37,99,235,.3);
+}
+
+/* Save Button */
+
+.save-btn{
+    background:#2563EB;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#1D4ED8;
+}
+
+/* Cancel Button */
+
+.cancel-btn{
+    display:inline-block;
+    background:#6B7280;
+    color:white;
+    padding:12px 25px;
+    text-decoration:none;
+    border-radius:8px;
+    margin-left:10px;
+    transition:.3s;
+}
+
+.cancel-btn:hover{
+    background:#4B5563;
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:768px){
+
+    .profile-card{
+        flex-direction:column;
+        text-align:center;
+        padding:25px;
+    }
+
+    .profile-image{
+        width:140px;
+        height:140px;
+        font-size:70px;
+    }
+
+    .edit-btn,
+    .change-btn,
+    .save-btn,
+    .cancel-btn{
+        width:100%;
+        margin:10px 0;
+        text-align:center;
+    }
+
+}
+
+/* ================= STATUS BADGES ================= */
+
+.status{
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+.scheduled{
+
+    background:#2563EB;
+
+}
+
+.completed{
+
+    background:#16A34A;
+
+}
+
+.cancelled{
+
+    background:#DC2626;
+
+}
+.revenue-card{
+
+    background:linear-gradient(135deg,#16A34A,#22C55E);
+
+    color:white;
+
+}
+
+.revenue-card h1,
+.revenue-card h3,
+.revenue-card p{
+
+    color:white;
+
+}
+.dashboard-table{
+
+    margin-top:40px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.dashboard-table h2{
+
+    margin-bottom:20px;
+
+}
+
+.status{
+
+    padding:8px 18px;
+    border-radius:30px;
+    color:white;
+    font-weight:600;
+
+}
+
+.scheduled{
+
+    background:#2563EB;
+
+}
+
+.completed{
+
+    background:#16A34A;
+
+}
+
+.cancelled{
+
+    background:#DC2626;
+
+}
+canvas{
+
+    width:100% !important;
+    max-height:450px;
+
+}
